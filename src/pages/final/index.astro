@@ -1,0 +1,24 @@
+---
+import Final from '../../layouts/Final.astro';
+import Countdown from '../../components/Countdown';
+import FinalPanel, { ExamTime } from '../../components/FinalPanel';
+import { RESEARCH } from '../../data/final';
+import { finalExtra, finalLite } from '../../lib/site';
+---
+<Final title="Final Hazırlık" desc="MAT123 finali için resmî kapsama göre kişisel çalışma planı, aralıklı tekrar, karışık sorular ve denemeler.">
+  <Countdown client:load />
+  <ExamTime client:load />
+  <FinalPanel topics={finalLite} extra={finalExtra} client:load />
+  <section class="yontemler">
+    <h2 id="nasil-karar">Plan nasıl karar veriyor?</h2>
+    <ul>
+      <li><strong>Seviye</strong> yalnız cevaplarından hesaplanır. Yeni cevaplar eskilerden, yardımsız doğrular ipucuyla bulunanlardan ağırdır. Çözüme baktıktan sonra aynı gün yazılan cevap sayılmaz.</li>
+      <li><strong>Sıra:</strong> önce günü gelen tekrarlar, sonra eksik konular, ardından hiç bakmadıkların. Eksik konu daha uzun bir oturum ve birkaç gün sonra ikinci bir oturum alır.</li>
+      <li><strong>Son dört gün</strong> ağırlık karışık tekrar ve denemededir. Sınavdan önceki gün plan en çok 60 dakikadır.</li>
+      <li>Plan bir öneridir; not garantisi vermez. Seviyeler az sayıda soruya dayanan birer tahmindir.</li>
+    </ul>
+    <h3>Dayandığı araştırmalar</h3>
+    <dl class="arastirma">{RESEARCH.map((r) => <div><dt>{r.rule}</dt><dd><p>{r.use}</p><p class="soluk">{r.study} <a href={r.url} rel="noopener">Kaynak</a></p></dd></div>)}</dl>
+    <p class="soluk">Tekrar aralıklarının gün sayıları bu siteye özgü bir uyarlamadır; araştırmalar tek bir doğru takvim vermez. Bulgular ortalamadır, herkeste aynı etkiyi göstermeyebilir.</p>
+  </section>
+</Final>

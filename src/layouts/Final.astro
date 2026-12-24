@@ -1,0 +1,15 @@
+---
+import Base from './Base.astro';
+import { url } from '../lib/url';
+interface Props { title: string; desc: string; h1?: string }
+const { title, desc, h1 = title } = Astro.props;
+const TABS: [string, string][] = [['/final/', 'Plan'], ['/final/seviye/', 'Seviye testi'], ['/final/tekrar/', 'Günlük tekrar'], ['/final/karisik/', 'Karışık sorular'], ['/final/deneme/', 'Deneme sınavı'], ['/final/yanlislar/', 'Yanlışlarım'], ['/final/formuller/', 'Formüller']];
+const path = Astro.url.pathname;
+---
+<Base title={title} desc={desc}>
+  <div class="final">
+    <nav class="final-nav" aria-label="Final Hazırlık bölümleri"><ul>{TABS.map(([h, t]) => <li><a href={url(h)} aria-current={path === url(h) ? 'page' : undefined}>{t}</a></li>)}</ul></nav>
+    <h1>{h1}</h1>
+    <slot />
+  </div>
+</Base>

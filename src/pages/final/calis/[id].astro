@@ -1,0 +1,22 @@
+---
+import Final from '../../../layouts/Final.astro';
+import StudyFlow from '../../../components/StudyFlow';
+import Widget from '../../../widgets/Widget';
+import { FINAL_TOPICS, SCOPE } from '../../../data/final';
+import { sourceText } from '../../../data/sources';
+import { allQuestions, topicById } from '../../../lib/content';
+import { forClient } from '../../../lib/site';
+import { url } from '../../../lib/url';
+export const getStaticPaths = () => FINAL_TOPICS.map((id) => ({ params: { id } }));
+const t = topicById.get(Astro.params.id)!;
+const week = SCOPE.find((w) => w.items.some((i) => i.topic === t.id))!.week;
+const facts = t.blocks.flatMap((b) => (b.kind === 'box' && b.box === 'formul' ? [{ title: b.title, html: b.html }] : []));
+const examples = t.blocks.flatMap((b) => (b.kind === 'ornek' ? [{ title: b.title, problem: b.problem, steps: b.steps, ...(b.src ? { src: sourceText(b.src) } : {}) }] : [])).slice(0, 2);
+const tool = t.blocks.find((b) => b.kind === 'arac');
+const bank = allQuestions.filter((q) => q.topic === t.id && (q.set === 'alistirma' || q.set === 'test')).map(forClient);
+---
+<Final title={`${t.title}: çalışma oturumu`} desc={`${t.title} için hatırlama, çözümlü örnek ve soru oturumu.`} h1={t.title}>
+  <p class="soluk">Hafta {week} · 5 soru, yaklaşık 30–45 dakika · <a href={url(`/konu/${t.id}/`)}>Konu anlatımı</a></p>
+  <StudyFlow topic={t.id} goals={t.goals} facts={facts} examples={examples} bank={bank} client:load />
+  {tool && tool.kind === 'arac' && <section><h2>Takıldıysan grafikte gör</h2><Widget id={tool.id} props={tool.props} client:visible={{ rootMargin: '300px' }} /></section>}
+</Final>

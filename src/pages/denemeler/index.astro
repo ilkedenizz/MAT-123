@@ -1,0 +1,18 @@
+---
+import Base from '../../layouts/Base.astro';
+import { LastScore } from '../../components/Dashboard';
+import { exams } from '../../lib/content';
+import { url } from '../../lib/url';
+---
+<Base title="Denemeler" desc="Geçmiş MAT123 sınavlarından uyarlanmış denemeler ve karışık deneme oluşturucu.">
+  <h1>Denemeler</h1>
+  <p class="on">Süre tut, kitap kapalı çöz. Gerçek sınavda çözüm adımları da puanlanır; kâğıda yazarak çalış, sonucu buraya gir.</p>
+  <h2>Karışık deneme</h2>
+  <p>Kapsamı ve soru sayısını seç; her seferinde farklı sorular gelir.</p>
+  <p><a class="dugme ana" href={url('/denemeler/karisik/')}>Karışık deneme oluştur</a></p>
+  <h2>Geçmiş sınavlar</h2>
+  <ul class="test-listesi">
+    {exams.map((e) => <li><a href={url(`/denemeler/${e.id}/`)}><strong>{e.title}</strong></a><p>{e.date} · {e.questions.length} soru · {e.scope}</p><LastScore id={e.id} client:idle /></li>)}
+  </ul>
+  <p class="soluk">Sorular, ders dosyalarındaki çözüm anahtarlarından uyarlandı ve ekranda cevaplanabilir hale getirildi. Uyarlananlar soru etiketinde yazar.</p>
+</Base>

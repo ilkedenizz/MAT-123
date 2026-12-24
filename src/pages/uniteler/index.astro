@@ -1,0 +1,29 @@
+---
+import Base from '../../layouts/Base.astro';
+import { Tick, UnitBar } from '../../components/Dashboard';
+import { units } from '../../lib/content';
+import { url } from '../../lib/url';
+---
+<Base title="Üniteler ve konular" desc="MAT123 ders planındaki sırayla bütün üniteler ve konular.">
+  <h1>Üniteler ve konular</h1>
+  <p class="on">Sıra, ders planındaki haftalara göredir. 1–3. üniteler vizeye kadar olan haftaları, 4–6. üniteler vizeden finale kadar olan haftaları kapsar.</p>
+  {units.map((u) => (
+    <section class="unite" id={`unite-${u.no}`}>
+      <header>
+        <h2><span class="u-no">{u.no}</span> {u.title} <em lang="en">{u.en}</em></h2>
+        <p>{u.desc}</p>
+        <UnitBar ids={u.topics.map((t) => t.id)} name={u.title} client:visible />
+      </header>
+      <ol class="konular">
+        {u.topics.map((t) => (
+          <li>
+            <a href={url(`/konu/${t.id}/`)}><span class="k-no">{t.no}</span><span class="k-ad">{t.title}<em lang="en">{t.en}</em></span></a>
+            <p set:html={t.summary} />
+            <p class="soluk k-bilgi">{t.week !== '0' ? `${t.week}. hafta · ` : ''}Kitap {t.sec} · yaklaşık {t.minutes} dk{t.hard && <span class="zor-etiket">Zorlayan konu</span>}{(t.missing || t.extra) && <span class="eksik-etiket">Kaynak notu var</span>} <Tick id={t.id} client:visible /></p>
+          </li>
+        ))}
+      </ol>
+      <p><a class="dugme" href={url(`/testler/${u.no}/`)}>{u.no}. ünite testi</a></p>
+    </section>
+  ))}
+</Base>

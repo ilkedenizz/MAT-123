@@ -1,0 +1,9 @@
+---
+import Base from '../layouts/Base.astro';
+import { url } from '../lib/url';
+---
+<Base title="Sayfa bulunamadı" desc="Aradığın sayfa yok.">
+  <h1>Bu sayfa yok</h1>
+  <p>Adres değişmiş ya da yanlış yazılmış olabilir.</p>
+  <p><a class="dugme ana" href={url('/uniteler/')}>Konu listesine git</a></p>
+</Base>

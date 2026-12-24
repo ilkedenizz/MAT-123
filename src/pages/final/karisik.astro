@@ -1,0 +1,9 @@
+---
+import Final from '../../layouts/Final.astro';
+import { MixedFinal } from '../../components/FinalQuiz';
+import { finalExtra, topicTitles } from '../../lib/site';
+---
+<Final title="Karışık final soruları" desc="Bütün final kapsamından, konu adı gizli karışık sorular.">
+  <p class="on">Sınavda hiçbir soru “beni kısmi integrasyonla çöz” demez. Burada da konu adı gizli: önce yöntemi seç, sonra çöz. Zayıf konuların daha sık gelir.</p>
+  <MixedFinal extra={finalExtra} topicTitles={topicTitles} client:load />
+</Final>

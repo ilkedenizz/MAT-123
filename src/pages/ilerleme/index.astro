@@ -1,0 +1,10 @@
+---
+import Base from '../../layouts/Base.astro';
+import Progress from '../../components/Progress';
+import { topics } from '../../lib/content';
+import { lite, unitLite } from '../../lib/site';
+---
+<Base title="İlerlemem" desc="Öğrendiğin konular, test sonuçların, notların ve yedeğin.">
+  <h1>İlerlemem</h1>
+  <Progress topics={lite} units={unitLite} counts={Object.fromEntries(topics.map((t) => [t.id, t.questions.length]))} client:load />
+</Base>

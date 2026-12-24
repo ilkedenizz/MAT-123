@@ -1,0 +1,42 @@
+---
+import Base from '../layouts/Base.astro';
+import { Resume, UnitBar } from '../components/Dashboard';
+import Countdown from '../components/Countdown';
+import Widget from '../widgets/Widget';
+import { units, topics, allQuestions, exams } from '../lib/content';
+import { lite } from '../lib/site';
+import { WIDGETS } from '../widgets/list';
+import { url } from '../lib/url';
+---
+<Base home title="MAT123 – Mühendislik Matematiği I" desc="MAT123 için Türkçe, interaktif konu anlatımları, adım adım örnekler, alıştırmalar ve denemeler. Ücretsiz, hesapsız.">
+  <Countdown link client:load />
+  <section class="giris">
+    <div>
+      <h1>Limitten integrale, mantığını anlayarak</h1>
+      <p class="on">MAT123 konularını ders planındaki sırayla, sıfırdan anlatır. Formüllerin nereden geldiğini görür, grafiklerle oynar, soruları adım adım çözersin. Terimler sınavdaki gibi İngilizceleriyle birlikte.</p>
+      <Resume topics={lite} client:load />
+    </div>
+    <div class="giris-arac"><Widget id="kesen-teget" props={{ kisa: true }} client:load /></div>
+  </section>
+
+  <h2>Üniteler</h2>
+  <ol class="uniteler">
+    {units.map((u) => (
+      <li>
+        <a href={url(`/uniteler/#unite-${u.no}`)}><span class="u-no">{u.no}</span><span><strong>{u.title}</strong> <em lang="en">{u.en}</em></span></a>
+        <p>{u.desc}</p>
+        <p class="soluk">{u.weeks} · {u.topics.length} konu</p>
+        <UnitBar ids={u.topics.map((t) => t.id)} name={u.title} client:idle />
+      </li>
+    ))}
+  </ol>
+
+  <h2>Nasıl çalışmalı?</h2>
+  <ol class="yontem">
+    <li><strong>Konuyu oku, araçla oyna.</strong> Her konuda en az bir interaktif araç var; <a href={url('/interaktif/')}>{WIDGETS.length} aracın hepsi</a> bir arada da duruyor.</li>
+    <li><strong>Örneği önce kendin dene.</strong> Çözüm adımları tek tek açılır; takıldığın yerde bir adım aç, sonra sen sürdür.</li>
+    <li><strong>Alıştırmaya geç.</strong> İlk yanlışta ipucu, ikincide çözüm ve hatanın nedeni gelir. {allQuestions.length} soru, kolaydan zora.</li>
+    <li><strong>Yanlışlarına dön.</strong> Hepsi <a href={url('/tekrar/')}>tekrar listende</a> birikir. Sınavdan önce {exams.length} <a href={url('/denemeler/')}>geçmiş sınavı</a> süre tutarak çöz.</li>
+  </ol>
+  <p class="soluk">{topics.length} konu, eldeki ders dosyalarına göre hazırlandı. Hangi konunun hangi sayfadan geldiği, dosyalarda bulunmayan bölümler ve sonradan eklenen bilgiler <a href={url('/kaynaklar/')}>kaynaklar sayfasında</a> açıkça yazıyor.</p>
+</Base>

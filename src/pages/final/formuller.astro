@@ -1,0 +1,9 @@
+---
+import Final from '../../layouts/Final.astro';
+import FormulaList from '../../components/FormulaList';
+import { topicTitles } from '../../lib/site';
+---
+<Final title="Formül ve kurallar" desc="Final kapsamındaki türev ve integral kuralları, teoremler ve teknikler.">
+  <p class="on">Final kapsamındaki kurallar ve onların dayandığı türev kuralları. Okumak yerine hatırlama moduyla kendini sına.</p>
+  <FormulaList topicTitles={topicTitles} client:load />
+</Final>

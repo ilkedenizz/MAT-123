@@ -1,0 +1,76 @@
+---
+import Base from '../../layouts/Base.astro';
+import Blocks from '../../components/Blocks.astro';
+import Practice from '../../components/Practice';
+import TestRunner from '../../components/TestRunner';
+import Generator from '../../components/Generator';
+import { LearnedButton, NoteBox } from '../../components/TopicTools';
+import { Tick } from '../../components/Dashboard';
+import { topics, units } from '../../lib/content';
+import { forClient, strip, topicTitles } from '../../lib/site';
+import { SCOPE } from '../../data/final';
+import { sourceByCode } from '../../data/sources';
+import { GENERATORS } from '../../lib/uretici';
+import { url } from '../../lib/url';
+
+export const getStaticPaths = () => topics.map((t, i) => ({ params: { id: t.id }, props: { t, prev: topics[i - 1], next: topics[i + 1] } }));
+const { t, prev, next } = Astro.props;
+const unit = units.find((u) => u.no === t.unit)!;
+const ex = t.questions.filter((q) => q.set === 'alistirma').sort((a, b) => a.level - b.level).map(forClient);
+const quiz = t.questions.filter((q) => q.set === 'kontrol').map(forClient);
+const final = SCOPE.find((w) => w.items.some((i) => i.topic === t.id))?.week;
+const hasGen = t.id in GENERATORS;
+---
+<Base title={`${t.no} ${t.title}`} desc={strip(t.summary)} wide>
+  <div class="konu-duzen">
+    <aside class="yan">
+      <details class="yan-menu" open>
+        <summary>{unit.no}. {unit.title}</summary>
+        <nav aria-label="Ünite konuları"><ol>{unit.topics.map((x) => <li><a href={url(`/konu/${x.id}/`)} aria-current={x.id === t.id ? 'page' : undefined}><span class="k-no">{x.no}</span> <span>{x.title} <Tick id={x.id} client:idle /></span></a></li>)}</ol></nav>
+        <nav aria-label="Bu sayfada" class="bu-sayfada"><p>Bu sayfada</p><ul>{t.headings.map((h) => <li><a href={`#${h.id}`}>{h.text}</a></li>)}<li><a href="#alistirmalar">Alıştırmalar</a></li><li><a href="#kontrol">Kendini kontrol et</a></li><li><a href="#notlarim">Notlarım</a></li></ul></nav>
+      </details>
+    </aside>
+    <article class="konu">
+      <p class="yol"><a href={url(`/uniteler/#unite-${unit.no}`)}>{unit.no}. ünite: {unit.title}</a></p>
+      <h1>{t.title}</h1>
+      <p class="en" lang="en">{t.en}</p>
+      <p class="on" set:html={t.summary} />
+      <p class="soluk">{t.week !== '0' ? `Ders planı: ${t.week}. hafta · ` : 'Haftalık ders planında yok · '}Kitap bölümü {t.sec} · yaklaşık {t.minutes} dakika</p>
+      {final && <p class="final-satiri">Resmî final kapsamında (Hafta {final}). <a href={url(`/final/calis/${t.id}/`)}>Final oturumuyla çalış</a></p>}
+      <div class="hedef">
+        <p><strong>Bu konunun sonunda</strong></p>
+        <ul>{t.goals.map((g) => <li set:html={g} />)}</ul>
+        {t.hard && <p class="zorluk"><strong>Zorlayan yer:</strong> <Fragment set:html={t.hard} /></p>}
+      </div>
+      {t.extra && <aside class="kutu ek"><p class="kutu-baslik">Kaynak dışı ek bilgi</p><p set:html={t.extra} /></aside>}
+
+      <div class="ders"><Blocks blocks={t.blocks} /></div>
+
+      {hasGen && <section class="uretici-bolum"><h2 id="baska-ornek">Başka bir örnekle dene</h2><p>Aynı fikrin yeni sayılarla, adım adım çözülmüş hali. İstediğin kadar üret.</p><Generator topic={t.id} client:visible /></section>}
+
+      <section><h2 id="alistirmalar">Alıştırmalar</h2>
+        <p>Kolaydan zora. İlk yanlışta ipucu, ikincide çözüm ve hatanın nedeni gelir.</p>
+        <Practice qs={ex} from={`${t.no} alıştırmaları`} client:visible={{ rootMargin: '400px' }} />
+      </section>
+      <section><h2 id="kontrol">Kendini kontrol et</h2>
+        <p>{quiz.length} kısa soru. Hepsini rahat çözüyorsan sıradaki konuya geçebilirsin.</p>
+        <TestRunner id={`kontrol-${t.id}`} title={`${t.no} ${t.title}: kontrol`} qs={quiz} topicTitles={{ [t.id]: topicTitles[t.id] }} compact client:visible={{ rootMargin: '400px' }} />
+      </section>
+      <section><h2 id="notlarim">Notlarım</h2><NoteBox id={t.id} label={`${t.no} ${t.title} için notun`} client:visible={{ rootMargin: '400px' }} /></section>
+      <div class="ogrendim"><LearnedButton topic={t.id} client:load /></div>
+
+      <section class="kaynakca"><h2 id="kaynak">Bu konu nereden?</h2>
+        <ul>{t.src.map((s) => <li><strong>{sourceByCode.get(s.code)?.label ?? s.code}</strong>{s.pages && `, ${s.pages}`}{s.note && `: ${s.note}`}</li>)}</ul>
+        {t.missing && <p class="eksik"><strong>Eksik materyal:</strong> <Fragment set:html={t.missing} /></p>}
+      </section>
+      <nav class="ileri-geri" aria-label="Önceki ve sonraki konu">
+        {prev ? <a href={url(`/konu/${prev.id}/`)} rel="prev"><span>Önceki</span>{prev.no} {prev.title}</a> : <span />}
+        {next ? <a href={url(`/konu/${next.id}/`)} rel="next"><span>Sonraki</span>{next.no} {next.title}</a> : <a href={url('/denemeler/')}><span>Sırada</span>Denemeler</a>}
+      </nav>
+    </article>
+  </div>
+  <script>
+    const d = document.querySelector<HTMLDetailsElement>('.yan-menu');
+    if (d && matchMedia('(max-width: 60rem)').matches) d.open = false;
+  </script>
+</Base>

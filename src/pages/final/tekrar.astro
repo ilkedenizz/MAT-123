@@ -1,0 +1,9 @@
+---
+import Final from '../../layouts/Final.astro';
+import { Daily } from '../../components/FinalQuiz';
+import { finalExtra, topicTitles } from '../../lib/site';
+---
+<Final title="Günlük tekrar" desc="Çalıştığın konulardan ve yanlışlarından aralıklı tekrar soruları.">
+  <p class="on">Notlarına bakmadan çöz. Doğru yaptıkça aralık uzar, yanlışta kısalır.</p>
+  <Daily extra={finalExtra} topicTitles={topicTitles} client:load />
+</Final>

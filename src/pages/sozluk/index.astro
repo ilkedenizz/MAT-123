@@ -1,0 +1,24 @@
+---
+import Base from '../../layouts/Base.astro';
+import glossary from '../../data/glossary.json';
+---
+<Base title="İngilizce–Türkçe terimler" desc="MAT123 sınavlarında geçen İngilizce matematik terimlerinin Türkçe karşılıkları.">
+  <h1>İngilizce–Türkçe terimler</h1>
+  <p class="on">Sınav soruları İngilizce. Terimler, dersin kendi “English Mathematics Guide” dosyasından alındı.</p>
+  <div class="sozluk-ara" hidden><label for="ara">Terim ara</label><input id="ara" type="search" autocomplete="off" /><p role="status" class="soluk" id="ara-sonuc"></p></div>
+  {glossary.map((g) => <section class="sozluk"><h2>{g.title}</h2><div class="tablo"><table><thead><tr><th>İngilizce</th><th>Türkçe</th></tr></thead><tbody>{g.terms.map(([en, tr]) => <tr><td lang="en">{en}</td><td>{tr}</td></tr>)}</tbody></table></div></section>)}
+  <script>
+    const inp = document.querySelector<HTMLInputElement>('#ara')!, out = document.getElementById('ara-sonuc')!;
+    inp.closest<HTMLElement>('.sozluk-ara')!.hidden = false;
+    const norm = (s: string) => s.toLocaleLowerCase('tr').replace(/ı/g, 'i').normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+    inp.addEventListener('input', () => {
+      const q = norm(inp.value.trim()); let n = 0;
+      document.querySelectorAll<HTMLElement>('.sozluk').forEach((s) => {
+        let k = 0;
+        s.querySelectorAll<HTMLElement>('tbody tr').forEach((r) => { r.hidden = !!q && !norm(r.textContent!).includes(q); if (!r.hidden) k++; });
+        s.hidden = k === 0; n += k;
+      });
+      out.textContent = q ? `${n} sonuç` : '';
+    });
+  </script>
+</Base>

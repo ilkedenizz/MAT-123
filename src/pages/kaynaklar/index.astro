@@ -1,0 +1,30 @@
+---
+import Base from '../../layouts/Base.astro';
+import { ERRATA, MISSING, SOURCES } from '../../data/sources';
+import { units } from '../../lib/content';
+import { md } from '../../lib/format';
+import { url } from '../../lib/url';
+const groups = [...new Set(SOURCES.map((s) => s.group))];
+---
+<Base title="Kaynaklar ve eksikler" desc="Hangi konu hangi ders dosyasının hangi sayfasından geliyor, neler eksik, neler sonradan eklendi.">
+  <h1>Kaynaklar ve eksikler</h1>
+  <p class="on">Bu sitedeki konu sırası ders planından, içerik aşağıdaki ders dosyalarından gelir. Dosyaların kendileri burada yayımlanmaz.</p>
+  <h2 id="eslesme">Konu ve kaynak eşleşmesi</h2>
+  <p class="soluk">Tablodaki sayfa numaraları PDF sayfa sırasıdır.</p>
+  {units.map((u) => (
+    <details class="kaynak-unite" open={u.no === 1}>
+      <summary>{u.no}. {u.title}</summary>
+      <div class="tablo"><table><thead><tr><th>Konu</th><th>Kitap</th><th>Dosya ve sayfa</th><th>Durum</th></tr></thead>
+        <tbody>{u.topics.map((t) => <tr><td><a href={url(`/konu/${t.id}/`)}>{t.no} {t.title}</a></td><td>{t.sec}</td><td><ul>{t.src.map((s) => <li>{SOURCES.find((x) => x.code === s.code)?.label ?? s.code}{s.pages && `, ${s.pages}`}</li>)}</ul></td><td>{t.extra ? 'Anlatım kaynak dışı ek' : t.missing ? 'Eksik materyal notu var' : 'Kaynaklı'}</td></tr>)}</tbody></table></div>
+    </details>
+  ))}
+  <h2 id="eksik">Eksik materyaller</h2>
+  <ul>{MISSING.map((m) => <li>{m}</li>)}</ul>
+  <h2 id="ek">Sonradan eklenen bilgiler</h2>
+  <p>Dosyalarda bulunmayan açıklamalar konu sayfalarında “Kaynak dışı ek bilgi” kutusuyla ayrılır. Günlük hayat benzetmeleri, “başka bir yoldan” anlatımları, interaktif araçlar ve kaynak etiketi taşımayan alıştırmalar bu site için hazırlandı.</p>
+  <h2 id="duzeltme">Ders dosyalarında fark edilen hatalar</h2>
+  <p>Siteye düzeltilmiş halleri yazıldı. Emin olmak istersen hocana sor.</p>
+  <ul>{ERRATA.map((e) => <li><strong>{e.where}:</strong> <Fragment set:html={md(e.text, true)} /></li>)}</ul>
+  <h2 id="dosyalar">Kullanılan dosyalar</h2>
+  {groups.map((g) => <><h3>{g}</h3><ul>{SOURCES.filter((s) => s.group === g).map((s) => <li><strong>{s.label}</strong>{s.pages > 0 && ` (${s.pages} sayfa)`}: {s.about}</li>)}</ul></>)}
+</Base>

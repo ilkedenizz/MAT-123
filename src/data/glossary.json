@@ -1,0 +1,764 @@
+[
+ {
+  "title": "Temel işlemler",
+  "en": "Basic Operations",
+  "terms": [
+   [
+    "number / real number",
+    "sayı / gerçek sayı"
+   ],
+   [
+    "integer / rational number",
+    "tam sayı / rasyonel sayı"
+   ],
+   [
+    "irrational number",
+    "irrasyonel sayı"
+   ],
+   [
+    "positive / negative / zero",
+    "pozitif / negatif / sıfır"
+   ],
+   [
+    "odd / even",
+    "tek / çift"
+   ],
+   [
+    "addition / subtraction",
+    "toplama / çıkarma"
+   ],
+   [
+    "multiplication / division",
+    "çarpma / bölme"
+   ],
+   [
+    "sum / difference",
+    "toplam / fark"
+   ],
+   [
+    "product / quotient",
+    "çarpım / bölüm"
+   ],
+   [
+    "fraction / decimal",
+    "kesir / ondalık sayı"
+   ],
+   [
+    "numerator / denominator",
+    "pay / payda"
+   ],
+   [
+    "power / exponent / base",
+    "kuvvet / üs / taban"
+   ],
+   [
+    "square / cube",
+    "kare / küp"
+   ],
+   [
+    "square root / cube root",
+    "karekök / küpkök"
+   ],
+   [
+    "absolute value",
+    "mutlak değer"
+   ],
+   [
+    "reciprocal",
+    "çarpma işlemine göre ters"
+   ],
+   [
+    "variable / constant",
+    "değişken / sabit"
+   ],
+   [
+    "coefficient / term",
+    "katsayı / terim"
+   ],
+   [
+    "expression / equation",
+    "ifade / denklem"
+   ],
+   [
+    "identity / inequality",
+    "özdeşlik / eşitsizlik"
+   ],
+   [
+    "factor / factorization",
+    "çarpan / çarpanlara ayırma"
+   ],
+   [
+    "polynomial / degree",
+    "polinom / derece"
+   ],
+   [
+    "linear / quadratic",
+    "doğrusal / ikinci dereceden"
+   ],
+   [
+    "root of an equation / solution",
+    "denklemin kökü / çözüm"
+   ],
+   [
+    "parentheses / brackets / braces",
+    "parantez / köşeli parantez / küme parantezi"
+   ]
+  ]
+ },
+ {
+  "title": "Fonksiyonlar",
+  "en": "Functions",
+  "terms": [
+   [
+    "function / function value",
+    "fonksiyon / fonksiyon değeri"
+   ],
+   [
+    "input / output",
+    "girdi / çıktı"
+   ],
+   [
+    "independent / dependent variable",
+    "bağımsız / bağımlı değişken"
+   ],
+   [
+    "domain",
+    "tanım kümesi"
+   ],
+   [
+    "codomain / range",
+    "değer kümesi / görüntü kümesi"
+   ],
+   [
+    "graph / curve",
+    "grafik / eğri"
+   ],
+   [
+    "coordinate / ordered pair",
+    "koordinat / sıralı ikili"
+   ],
+   [
+    "origin / coordinate plane",
+    "orijin / koordinat düzlemi"
+   ],
+   [
+    "x-axis / y-axis",
+    "x ekseni / y ekseni"
+   ],
+   [
+    "x-intercept / y-intercept",
+    "grafiğin x / y eksenini kestiği yer"
+   ],
+   [
+    "slope / straight line",
+    "eğim / doğru"
+   ],
+   [
+    "intersection / intersection point",
+    "kesişim / kesişim noktası"
+   ],
+   [
+    "interval / endpoint",
+    "aralık / uç nokta"
+   ],
+   [
+    "open / closed interval",
+    "açık / kapalı aralık"
+   ],
+   [
+    "bounded / unbounded",
+    "sınırlı / sınırsız"
+   ],
+   [
+    "piecewise-defined function",
+    "parçalı tanımlı fonksiyon"
+   ],
+   [
+    "composite function",
+    "bileşke fonksiyon"
+   ],
+   [
+    "inverse function",
+    "ters fonksiyon"
+   ],
+   [
+    "one-to-one function",
+    "bire bir fonksiyon"
+   ],
+   [
+    "even / odd function",
+    "çift / tek fonksiyon"
+   ],
+   [
+    "symmetry / shift / reflection",
+    "simetri / öteleme / yansıma"
+   ],
+   [
+    "polynomial / rational function",
+    "polinom / rasyonel fonksiyon"
+   ],
+   [
+    "power / exponential function",
+    "kuvvet / üstel fonksiyon"
+   ],
+   [
+    "logarithmic function / natural logarithm",
+    "logaritmik fonksiyon / doğal logaritma"
+   ],
+   [
+    "trigonometric / inverse trigonometric function",
+    "trigonometrik / ters trigonometrik fonksiyon"
+   ],
+   [
+    "sine / cosine / tangent",
+    "sinüs / kosinüs / tanjant"
+   ],
+   [
+    "cotangent / secant / cosecant",
+    "kotanjant / sekant / kosekant"
+   ],
+   [
+    "angle / radian / degree",
+    "açı / radyan / derece"
+   ]
+  ]
+ },
+ {
+  "title": "Limit ve süreklilik",
+  "en": "Limit and Continuity",
+  "terms": [
+   [
+    "limit / limiting value",
+    "limit / limit değeri"
+   ],
+   [
+    "approach / tend to",
+    "yaklaşmak / yönelmek"
+   ],
+   [
+    "one-sided limit",
+    "tek taraflı limit"
+   ],
+   [
+    "left-hand limit / right-hand limit",
+    "soldan limit / sağdan limit"
+   ],
+   [
+    "two-sided limit",
+    "iki taraflı limit"
+   ],
+   [
+    "finite limit / infinite limit",
+    "sonlu limit / sonsuz limit"
+   ],
+   [
+    "limit at infinity",
+    "sonsuzda limit"
+   ],
+   [
+    "infinity / positive infinity / negative infinity",
+    "sonsuz / artı sonsuz / eksi sonsuz"
+   ],
+   [
+    "exist / does not exist",
+    "var olmak / yoktur"
+   ],
+   [
+    "undefined",
+    "tanımsız"
+   ],
+   [
+    "indeterminate form",
+    "belirsiz biçim"
+   ],
+   [
+    "direct substitution",
+    "doğrudan yerine koyma"
+   ],
+   [
+    "limit laws",
+    "limit kuralları"
+   ],
+   [
+    "squeeze theorem",
+    "sıkıştırma teoremi"
+   ],
+   [
+    "continuous / continuity",
+    "sürekli / süreklilik"
+   ],
+   [
+    "continuous at a point",
+    "bir noktada sürekli"
+   ],
+   [
+    "continuous on an interval",
+    "bir aralıkta sürekli"
+   ],
+   [
+    "discontinuous / discontinuity",
+    "süreksiz / süreksizlik"
+   ],
+   [
+    "removable discontinuity",
+    "giderilebilir süreksizlik"
+   ],
+   [
+    "jump discontinuity",
+    "sıçrama süreksizliği"
+   ],
+   [
+    "infinite discontinuity",
+    "sonsuz süreksizlik"
+   ],
+   [
+    "intermediate value theorem",
+    "ara değer teoremi"
+   ],
+   [
+    "neighborhood / punctured neighborhood",
+    "komşuluk / delinmiş komşuluk"
+   ],
+   [
+    "epsilon / delta",
+    "epsilon / delta"
+   ]
+  ]
+ },
+ {
+  "title": "Türev",
+  "en": "Derivative",
+  "terms": [
+   [
+    "derivative",
+    "türev"
+   ],
+   [
+    "differentiation / differentiate",
+    "türev alma / türev almak"
+   ],
+   [
+    "differentiable / differentiability",
+    "türevlenebilir / türevlenebilirlik"
+   ],
+   [
+    "with respect to x",
+    "x değişkenine göre"
+   ],
+   [
+    "first derivative / second derivative",
+    "birinci türev / ikinci türev"
+   ],
+   [
+    "higher-order derivative",
+    "yüksek mertebeden türev"
+   ],
+   [
+    "nth derivative",
+    "n'inci mertebeden türev"
+   ],
+   [
+    "derivative at a point",
+    "bir noktadaki türev"
+   ],
+   [
+    "difference quotient",
+    "fark oranı"
+   ],
+   [
+    "increment / change in x",
+    "artım / x'teki değişim"
+   ],
+   [
+    "average rate of change",
+    "ortalama değişim hızı"
+   ],
+   [
+    "instantaneous rate of change",
+    "anlık değişim hızı"
+   ],
+   [
+    "tangent line / normal line",
+    "teğet doğrusu / normal doğrusu"
+   ],
+   [
+    "secant line",
+    "kesen doğrusu"
+   ],
+   [
+    "slope of the tangent line",
+    "teğet doğrusunun eğimi"
+   ],
+   [
+    "constant rule / power rule",
+    "sabitin türevi kuralı / kuvvet kuralı"
+   ],
+   [
+    "constant multiple rule",
+    "sabit çarpan kuralı"
+   ],
+   [
+    "sum rule / difference rule",
+    "toplam kuralı / fark kuralı"
+   ],
+   [
+    "product rule / quotient rule",
+    "çarpım kuralı / bölüm kuralı"
+   ],
+   [
+    "chain rule",
+    "zincir kuralı"
+   ],
+   [
+    "implicit differentiation",
+    "kapalı türev alma"
+   ],
+   [
+    "logarithmic differentiation",
+    "logaritmik türev alma"
+   ],
+   [
+    "differential / linear approximation",
+    "diferansiyel / doğrusal yaklaşım"
+   ],
+   [
+    "position / displacement",
+    "konum / yer değiştirme"
+   ],
+   [
+    "velocity / speed / acceleration",
+    "hız vektörü veya işaretli hız / sürat / ivme"
+   ],
+   [
+    "related rates",
+    "ilişkili değişim hızları"
+   ]
+  ]
+ },
+ {
+  "title": "Türevin uygulamaları",
+  "en": "Applications of Derivative",
+  "terms": [
+   [
+    "increasing / decreasing",
+    "artan / azalan"
+   ],
+   [
+    "strictly increasing / strictly decreasing",
+    "kesin artan / kesin azalan"
+   ],
+   [
+    "nondecreasing / nonincreasing",
+    "azalmayan / artmayan"
+   ],
+   [
+    "monotonic / monotonicity",
+    "monoton / monotonluk"
+   ],
+   [
+    "critical number",
+    "kritik sayı"
+   ],
+   [
+    "critical point",
+    "kritik nokta"
+   ],
+   [
+    "stationary point",
+    "durağan nokta"
+   ],
+   [
+    "local maximum / local minimum",
+    "yerel maksimum / yerel minimum"
+   ],
+   [
+    "absolute maximum / absolute minimum",
+    "mutlak maksimum / mutlak minimum"
+   ],
+   [
+    "extreme value / extrema",
+    "ekstremum değeri / ekstremumlar"
+   ],
+   [
+    "maximum value / minimum value",
+    "maksimum değer / minimum değer"
+   ],
+   [
+    "turning point",
+    "yön değiştirme noktası"
+   ],
+   [
+    "concave up",
+    "yukarı konkav yani konveks"
+   ],
+   [
+    "concave down",
+    "aşağı konkav"
+   ],
+   [
+    "concavity / inflection point",
+    "konkavlık / büküm noktası"
+   ],
+   [
+    "first derivative test",
+    "birinci türev testi"
+   ],
+   [
+    "second derivative test",
+    "ikinci türev testi"
+   ],
+   [
+    "sign chart",
+    "işaret tablosu"
+   ],
+   [
+    "extreme value theorem",
+    "ekstremum değer teoremi"
+   ],
+   [
+    "mean value theorem",
+    "ortalama değer teoremi"
+   ],
+   [
+    "Rolle’s theorem",
+    "Rolle teoremi"
+   ],
+   [
+    "L’Hôpital’s rule",
+    "L’Hôpital kuralı"
+   ],
+   [
+    "asymptote",
+    "asimptot"
+   ],
+   [
+    "vertical / horizontal / slant asymptote",
+    "düşey / yatay / eğik asimptot"
+   ],
+   [
+    "curve sketching",
+    "eğri çizimi"
+   ],
+   [
+    "optimization / constraint",
+    "optimizasyon / kısıt"
+   ],
+   [
+    "maximize / minimize",
+    "maksimum yapmak / minimum yapmak"
+   ]
+  ]
+ },
+ {
+  "title": "İntegral",
+  "en": "Integral",
+  "terms": [
+   [
+    "antiderivative",
+    "ters türev yani ilkel fonksiyon"
+   ],
+   [
+    "integration / integrate",
+    "integral alma / integral almak"
+   ],
+   [
+    "indefinite integral",
+    "belirsiz integral"
+   ],
+   [
+    "definite integral",
+    "belirli integral"
+   ],
+   [
+    "integrand",
+    "integrali alınan ifade"
+   ],
+   [
+    "integration variable",
+    "integral değişkeni"
+   ],
+   [
+    "constant of integration",
+    "integral sabiti"
+   ],
+   [
+    "lower / upper limit of integration",
+    "integralin alt / üst sınırı"
+   ],
+   [
+    "limits of integration",
+    "integral sınırları"
+   ],
+   [
+    "integrable / integrability",
+    "integrallenebilir / integrallenebilirlik"
+   ],
+   [
+    "area / signed area",
+    "alan / işaretli alan"
+   ],
+   [
+    "area between curves",
+    "eğriler arasındaki alan"
+   ],
+   [
+    "partition / subinterval",
+    "bölüntü / alt aralık"
+   ],
+   [
+    "width / sample point",
+    "genişlik / örnekleme noktası"
+   ],
+   [
+    "sum / summation / sigma notation",
+    "toplam / toplama işlemi / sigma gösterimi"
+   ],
+   [
+    "Riemann sum",
+    "Riemann toplamı"
+   ],
+   [
+    "left-endpoint / right-endpoint sum",
+    "sol uç / sağ uç noktalarla kurulan toplam"
+   ],
+   [
+    "midpoint rule",
+    "orta nokta kuralı"
+   ],
+   [
+    "fundamental theorem of calculus",
+    "analizin temel teoremi"
+   ],
+   [
+    "net change theorem",
+    "net değişim teoremi"
+   ],
+   [
+    "substitution / change of variable",
+    "yerine koyma / değişken değiştirme"
+   ],
+   [
+    "integration by parts",
+    "kısmi integrasyon"
+   ],
+   [
+    "partial fraction decomposition",
+    "basit kesirlere ayırma"
+   ],
+   [
+    "trigonometric integral / trigonometric substitution",
+    "trigonometrik integral / trigonometrik yerine koyma"
+   ],
+   [
+    "improper integral",
+    "genelleştirilmiş yani has olmayan integral"
+   ],
+   [
+    "convergent / divergent",
+    "yakınsak / ıraksak"
+   ],
+   [
+    "convergence / divergence",
+    "yakınsaklık / ıraksaklık"
+   ],
+   [
+    "comparison test",
+    "karşılaştırma testi"
+   ]
+  ]
+ },
+ {
+  "title": "Sınıfta ve sınavda işe yarayan cümleler",
+  "en": "Some Useful Phrases",
+  "terms": [
+   [
+    "Let x be a real number.",
+    "x bir gerçek sayı olsun."
+   ],
+   [
+    "Assume that f is continuous.",
+    "f'nin sürekli olduğunu varsayalım."
+   ],
+   [
+    "We need to find the domain.",
+    "Tanım kümesini bulmamız gerekiyor."
+   ],
+   [
+    "The denominator cannot be zero.",
+    "Payda sıfır olamaz."
+   ],
+   [
+    "First, simplify the expression.",
+    "Önce ifadeyi sadeleştirin."
+   ],
+   [
+    "Factor the numerator.",
+    "Payı çarpanlarına ayırın."
+   ],
+   [
+    "Cancel the common factor.",
+    "Ortak çarpanı sadeleştirin."
+   ],
+   [
+    "Substitute two for x.",
+    "x yerine iki koyun."
+   ],
+   [
+    "Solve the equation for x.",
+    "Denklemi x için çözün."
+   ],
+   [
+    "Take the limit as x approaches zero.",
+    "x sıfıra giderken limiti alın."
+   ],
+   [
+    "The left-hand and right-hand limits are different.",
+    "Soldan ve sağdan limitler farklıdır."
+   ],
+   [
+    "Therefore, the limit does not exist.",
+    "Dolayısıyla limit yoktur."
+   ],
+   [
+    "Differentiate both sides with respect to x.",
+    "Her iki tarafın x'e göre türevini alın."
+   ],
+   [
+    "We use the chain rule here.",
+    "Burada zincir kuralını kullanıyoruz."
+   ],
+   [
+    "Set the derivative equal to zero.",
+    "Türevi sıfıra eşitleyin."
+   ],
+   [
+    "Check the endpoints as well.",
+    "Uç noktaları da kontrol edin."
+   ],
+   [
+    "The function is increasing on this interval.",
+    "Fonksiyon bu aralıkta artandır."
+   ],
+   [
+    "The derivative changes sign from positive to negative.",
+    "Türev pozitiften negatife işaret değiştirir."
+   ],
+   [
+    "Let u equal x squared plus one.",
+    "u, x kare artı bir olsun."
+   ],
+   [
+    "We use integration by parts.",
+    "Kısmi integrasyon kullanıyoruz."
+   ],
+   [
+    "Do not forget the constant of integration.",
+    "İntegral sabitini unutmayın."
+   ],
+   [
+    "Could you explain that step again?",
+    "Bu adımı tekrar açıklayabilir misiniz?"
+   ]
+  ]
+ }
+]

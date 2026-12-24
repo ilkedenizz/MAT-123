@@ -1,0 +1,10 @@
+---
+import Base from '../../layouts/Base.astro';
+import Review from '../../components/Review';
+import { lite } from '../../lib/site';
+---
+<Base title="Yanlışlarımın tekrarı" desc="Yanlış yaptığın soruları topla ve öğrenene kadar tekrar et.">
+  <h1>Yanlışlarımın tekrarı</h1>
+  <p class="on">Çok yanlış yaptıkların önce gelir. Bir soru, tekrarlarda art arda iki kez ilk denemede doğru olunca listeden çıkar.</p>
+  <Review topics={lite} client:load />
+</Base>

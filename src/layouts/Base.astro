@@ -1,0 +1,54 @@
+---
+import '@fontsource-variable/source-sans-3/index.css';
+import '@fontsource-variable/source-serif-4/index.css';
+import 'katex/dist/katex.min.css';
+import '../styles/site.css';
+import { url } from '../lib/url';
+interface Props { title: string; desc: string; wide?: boolean; home?: boolean }
+const { title, desc, wide, home } = Astro.props;
+const NAV: [string, string][] = [['/uniteler/', 'Konular'], ['/interaktif/', 'İnteraktif'], ['/alistirmalar/', 'Alıştırmalar'], ['/testler/', 'Testler'], ['/denemeler/', 'Denemeler'], ['/tekrar/', 'Tekrar'], ['/ilerleme/', 'İlerlemem'], ['/final/', 'Final Hazırlık']];
+const path = Astro.url.pathname;
+const on = (h: string) => path.startsWith(url(h)) || (h === '/uniteler/' && path.startsWith(url('/konu/')));
+const full = home ? title : `${title} · MAT123`;
+const canon = Astro.site ? new URL(path, Astro.site).href : undefined;
+---
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{full}</title>
+    <meta name="description" content={desc} />
+    <meta name="theme-color" content="#FAF8F1" />
+    <meta name="color-scheme" content="light" />
+    <meta property="og:title" content={full} />
+    <meta property="og:description" content={desc} />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="tr_TR" />
+    {canon && <link rel="canonical" href={canon} />}
+    <link rel="icon" type="image/svg+xml" href={url('/favicon.svg')} />
+  </head>
+  <body>
+    <a class="atla" href="#icerik">İçeriğe geç</a>
+    <header class="ust">
+      <div class="ust-ic">
+        <a class="marka" href={url('/')}><strong>MAT123</strong><span>Mühendislik Matematiği I</span></a>
+        <button type="button" class="menu-dugme" aria-expanded="false" aria-controls="ana-menu">Menü</button>
+        <nav id="ana-menu" aria-label="Ana menü"><ul>{NAV.map(([h, t]) => <li><a class:list={{ 'final-bag': h === '/final/' }} href={url(h)} aria-current={on(h) ? 'page' : undefined}>{t}</a></li>)}</ul></nav>
+      </div>
+    </header>
+    <main id="icerik" class:list={{ genis: wide }} tabindex="-1"><slot /></main>
+    <footer class="alt">
+      <div>
+        <p>MAT123 öğrencileri için hazırlanmış, resmî olmayan bir çalışma sitesidir. Bilgiler ders dosyalarına dayanır; sınav kapsamı için her zaman dersin hocasının duyurusunu esas al.</p>
+        <ul><li><a href={url('/kaynaklar/')}>Kaynaklar ve eksikler</a></li><li><a href={url('/sozluk/')}>İngilizce–Türkçe terimler</a></li><li><a href={url('/ilerleme/')}>İlerleme ve yedek</a></li></ul>
+      </div>
+    </footer>
+    <script>
+      const b = document.querySelector<HTMLButtonElement>('.menu-dugme')!, n = document.getElementById('ana-menu')!;
+      const set = (o: boolean) => { b.setAttribute('aria-expanded', String(o)); n.classList.toggle('acik', o); };
+      b.addEventListener('click', () => set(b.getAttribute('aria-expanded') !== 'true'));
+      document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && n.classList.contains('acik')) { set(false); b.focus(); } });
+    </script>
+  </body>
+</html>

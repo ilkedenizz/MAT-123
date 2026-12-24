@@ -1,0 +1,11 @@
+---
+import Base from '../../layouts/Base.astro';
+import Mixed from '../../components/Mixed';
+import { topicTitles } from '../../lib/site';
+import { url } from '../../lib/url';
+---
+<Base title="Karışık deneme" desc="Vize kapsamından veya dönem genelinden, her seferinde farklı sorularla karışık deneme.">
+  <p class="yol"><a href={url('/denemeler/')}>Denemeler</a></p>
+  <h1>Karışık deneme</h1>
+  <Mixed topicTitles={topicTitles} client:load />
+</Base>

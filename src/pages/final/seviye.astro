@@ -1,0 +1,9 @@
+---
+import Final from '../../layouts/Final.astro';
+import { Placement } from '../../components/FinalQuiz';
+import { topicTitles } from '../../lib/site';
+---
+<Final title="Seviye belirleme testi" desc="Final kapsamındaki 18 konudan birer soruyla eksiklerini belirle.">
+  <p class="on">Final kapsamındaki 18 konunun her birinden bir soru. Not değildir; planın nereye zaman ayıracağını belirler.</p>
+  <Placement topicTitles={topicTitles} client:load />
+</Final>

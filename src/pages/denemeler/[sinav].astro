@@ -1,0 +1,16 @@
+---
+import Base from '../../layouts/Base.astro';
+import TestRunner from '../../components/TestRunner';
+import { exams } from '../../lib/content';
+import { forClient, topicTitles } from '../../lib/site';
+import { url } from '../../lib/url';
+export const getStaticPaths = () => exams.map((e) => ({ params: { sinav: e.id }, props: { e } }));
+const { e } = Astro.props;
+---
+<Base title={e.title} desc={`${e.title}: ${e.questions.length} soru, çözümlü.`}>
+  <p class="yol"><a href={url('/denemeler/')}>Denemeler</a></p>
+  <h1>{e.title}</h1>
+  <p class="soluk">{e.date} · {e.scope}</p>
+  <p set:html={e.note} />
+  <TestRunner id={e.id} title={e.title} qs={e.questions.map(forClient)} topicTitles={topicTitles} minutes={e.minutes} client:load />
+</Base>

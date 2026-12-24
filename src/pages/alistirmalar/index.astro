@@ -1,0 +1,10 @@
+---
+import Base from '../../layouts/Base.astro';
+import Exercises from '../../components/Exercises';
+import { lite, unitLite } from '../../lib/site';
+---
+<Base title="Alıştırmalar" desc="Üniteye, konuya ve zorluğa göre süzülebilen, ipuçlu ve adım adım çözümlü MAT123 soruları.">
+  <h1>Alıştırmalar</h1>
+  <p class="on">Bütün sorular bir arada. İlk yanlışta ipucu, ikincide çözüm ve hatanın nedeni gelir.</p>
+  <Exercises topics={lite} units={unitLite} client:load />
+</Base>

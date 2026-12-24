@@ -1,0 +1,9 @@
+---
+import Final from '../../layouts/Final.astro';
+import { Mock } from '../../components/FinalQuiz';
+import { topicTitles } from '../../lib/site';
+---
+<Final title="Final denemesi" desc="Süreli ve 100 puanlı final denemesi.">
+  <p class="on">Kitap kapalı, süre tutarak, tek oturumda.</p>
+  <Mock topicTitles={topicTitles} client:load />
+</Final>

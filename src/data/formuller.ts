@@ -1,0 +1,68 @@
+/** Final için başvuru sayfası. `d: [F, f]` varsa testler F′ = f olduğunu sayısal olarak doğrular. */
+export interface Formula { id: string; ad: string; tex: string; not?: string; topic?: string; d?: [string, string] }
+export interface FormulaGroup { id: string; title: string; items: Formula[] }
+
+export const FORMULAS: FormulaGroup[] = [
+  { id: 'turev-kurallari', title: 'Türev kuralları', items: [
+    { id: 'carpim', ad: 'Çarpım kuralı', tex: "(uv)'=u'v+uv'", topic: 'turev-kurallari' },
+    { id: 'bolum', ad: 'Bölüm kuralı', tex: "\\left(\\frac uv\\right)'=\\frac{u'v-uv'}{v^2}", topic: 'turev-kurallari' },
+    { id: 'zincir', ad: 'Zincir kuralı', tex: "\\big(f(g(x))\\big)'=f'(g(x))\\,g'(x)", topic: 'zincir-kurali' },
+    { id: 'd-kuvvet', ad: 'Kuvvet', tex: "(x^n)'=n\\,x^{n-1}", topic: 'turev-kurallari', d: ['x^5', '5x^4'] },
+    { id: 'd-ustel', ad: 'Üstel', tex: "(e^x)'=e^x,\\qquad(a^x)'=a^x\\ln a", topic: 'ustel-ve-logaritmik-turev', d: ['3^x', '3^x*ln(3)'] },
+    { id: 'd-ln', ad: 'Logaritma', tex: "(\\ln|x|)'=\\frac1x", topic: 'ustel-ve-logaritmik-turev', d: ['ln(x)', '1/x'] },
+    { id: 'd-sincos', ad: 'sin ve cos', tex: "(\\sin x)'=\\cos x,\\qquad(\\cos x)'=-\\sin x", topic: 'trigonometrik-turevler', d: ['cos(x)', '-sin(x)'] },
+    { id: 'd-tan', ad: 'tan ve sec', tex: "(\\tan x)'=\\sec^2x,\\qquad(\\sec x)'=\\sec x\\tan x", topic: 'trigonometrik-turevler', d: ['sec(x)', 'sec(x)*tan(x)'] },
+    { id: 'd-cot', ad: 'cot ve csc', tex: "(\\cot x)'=-\\csc^2x,\\qquad(\\csc x)'=-\\csc x\\cot x", topic: 'trigonometrik-turevler', d: ['csc(x)', '-csc(x)*cot(x)'] },
+    { id: 'd-arc', ad: 'arcsin ve arctan', tex: "(\\arcsin x)'=\\frac1{\\sqrt{1-x^2}},\\qquad(\\arctan x)'=\\frac1{1+x^2}", topic: 'ters-trigonometrik-turevler', d: ['arcsin(x)', '1/sqrt(1-x^2)'] },
+  ] },
+  { id: 'turev-uygulama', title: 'Türevin uygulamaları', items: [
+    { id: 'kritik', ad: 'Kritik nokta', tex: "f'(c)=0\\ \\text{ veya }\\ f'(c)\\ \\text{yok}", not: '$c$, tanım kümesinin **iç** noktasıdır. Yalnız adaydır.', topic: 'ekstremum-degerler' },
+    { id: 'kapali', ad: 'Kapalı aralık yöntemi', tex: '\\{f(\\text{kritik}),\\ f(a),\\ f(b)\\}\\to\\text{en büyük / en küçük}', not: '$f$, $[a,b]$’de sürekli olmalı. Değerleri $f$’de hesapla, $f\'$’de değil.', topic: 'ekstremum-degerler' },
+    { id: 'mvt', ad: 'Ortalama Değer Teoremi', tex: "f'(c)=\\frac{f(b)-f(a)}{b-a}", not: 'Şart: $[a,b]$’de sürekli, $(a,b)$’de türevlenebilir. $f(a)=f(b)$ ise Rolle.', topic: 'ortalama-deger-teoremi' },
+    { id: 'monoton', ad: 'Artan–azalan', tex: "f'>0\\Rightarrow\\text{artan},\\qquad f'<0\\Rightarrow\\text{azalan}", topic: 'monotonluk-ve-birinci-turev-testi' },
+    { id: 'birinci-test', ad: 'Birinci türev testi', tex: "f':\\ +\\to-\\ \\text{yerel maks.},\\qquad-\\to+\\ \\text{yerel min.}", not: 'İşaret değişmiyorsa ekstremum yoktur.', topic: 'monotonluk-ve-birinci-turev-testi' },
+    { id: 'konkav', ad: 'Konkavlık ve büküm', tex: "f''>0\\Rightarrow\\cup,\\qquad f''<0\\Rightarrow\\cap", not: 'Büküm noktası: $f\'\'$ **işaret değiştirir**. $f\'\'(c)=0$ yetmez.', topic: 'konkavlik-ve-egri-cizimi' },
+    { id: 'ikinci-test', ad: 'İkinci türev testi', tex: "f'(c)=0:\\quad f''(c)<0\\ \\text{maks.},\\quad f''(c)>0\\ \\text{min.}", not: '$f\'\'(c)=0$ ise sonuç vermez; birinci türev testine dön.', topic: 'konkavlik-ve-egri-cizimi' },
+    { id: 'dusey-yatay', ad: 'Düşey ve yatay asimptot', tex: '\\lim_{x\\to a^\\pm}f=\\pm\\infty\\Rightarrow x=a,\\qquad\\lim_{x\\to\\pm\\infty}f=L\\Rightarrow y=L', topic: 'asimptotlar' },
+    { id: 'egik', ad: 'Eğik asimptot', tex: 'f(x)=mx+b+\\frac{\\text{kalan}}{\\text{payda}}\\Rightarrow y=mx+b', not: 'Payın derecesi paydadan **tam 1** fazlaysa, polinom bölmesiyle.', topic: 'asimptotlar' },
+    { id: 'hopital', ad: 'L’Hôpital Kuralı', tex: "\\lim\\frac fg=\\lim\\frac{f'}{g'}", not: 'Yalnız $\\frac00$ ve $\\frac{\\pm\\infty}{\\pm\\infty}$ biçiminde. Pay ve payda ayrı ayrı türetilir.', topic: 'lhopital' },
+    { id: 'hopital-us', ad: '1^∞, 0⁰, ∞⁰ biçimleri', tex: '\\lim\\ln y=L\\ \\Rightarrow\\ \\lim y=e^L', not: '$0\\cdot\\infty$ ise kesre çevir; $\\infty-\\infty$ ise payda eşitle.', topic: 'lhopital' },
+  ] },
+  { id: 'integral-tablo', title: 'İntegral tablosu', items: [
+    { id: 'i-kuvvet', ad: 'Kuvvet', tex: '\\int x^n\\,dx=\\frac{x^{n+1}}{n+1}+C\\quad(n\\ne-1)', topic: 'ilkel-fonksiyonlar', d: ['x^4/4', 'x^3'] },
+    { id: 'i-ln', ad: '1/x', tex: '\\int\\frac{dx}x=\\ln|x|+C', topic: 'ilkel-fonksiyonlar', d: ['ln(x)', '1/x'] },
+    { id: 'i-ustel', ad: 'Üstel', tex: '\\int e^{kx}dx=\\frac1ke^{kx}+C,\\qquad\\int a^xdx=\\frac{a^x}{\\ln a}+C', topic: 'ilkel-fonksiyonlar', d: ['e^(3x)/3', 'e^(3x)'] },
+    { id: 'i-sincos', ad: 'sin ve cos', tex: '\\int\\sin x\\,dx=-\\cos x+C,\\qquad\\int\\cos x\\,dx=\\sin x+C', topic: 'ilkel-fonksiyonlar', d: ['-cos(x)', 'sin(x)'] },
+    { id: 'i-sec2', ad: 'sec² ve sec·tan', tex: '\\int\\sec^2x\\,dx=\\tan x+C,\\qquad\\int\\sec x\\tan x\\,dx=\\sec x+C', topic: 'ilkel-fonksiyonlar', d: ['tan(x)', 'sec(x)^2'] },
+    { id: 'i-tan', ad: 'tan ve cot', tex: '\\int\\tan x\\,dx=-\\ln|\\cos x|+C,\\qquad\\int\\cot x\\,dx=\\ln|\\sin x|+C', topic: 'degisken-degistirme', d: ['-ln(cos(x))', 'tan(x)'] },
+    { id: 'i-sec', ad: 'sec', tex: '\\int\\sec x\\,dx=\\ln|\\sec x+\\tan x|+C', topic: 'trigonometrik-integraller', d: ['ln(sec(x)+tan(x))', 'sec(x)'] },
+    { id: 'i-arctan', ad: 'arctan kalıbı', tex: '\\int\\frac{dx}{a^2+x^2}=\\frac1a\\arctan\\frac xa+C', topic: 'temel-integral-formulleri', d: ['arctan(x/2)/2', '1/(4+x^2)'] },
+    { id: 'i-arcsin', ad: 'arcsin kalıbı', tex: '\\int\\frac{dx}{\\sqrt{a^2-x^2}}=\\arcsin\\frac xa+C', topic: 'temel-integral-formulleri', d: ['arcsin(x/2)', '1/sqrt(4-x^2)'] },
+  ] },
+  { id: 'integral-temel', title: 'Toplam, belirli integral ve Temel Teorem', items: [
+    { id: 'sigma', ad: 'Σ formülleri', tex: '\\sum_{k=1}^nk=\\frac{n(n+1)}2,\\qquad\\sum_{k=1}^nk^2=\\frac{n(n+1)(2n+1)}6', topic: 'alan-ve-sonlu-toplamlar' },
+    { id: 'riemann', ad: 'Riemann toplamı (sağ uç)', tex: '\\int_a^bf\\,dx=\\lim_{n\\to\\infty}\\sum_{k=1}^nf(a+k\\,\\Delta x)\\,\\Delta x,\\qquad\\Delta x=\\frac{b-a}n', topic: 'alan-ve-sonlu-toplamlar' },
+    { id: 'ozellik', ad: 'Belirli integralin özellikleri', tex: '\\int_b^af=-\\int_a^bf,\\qquad\\int_a^bf+\\int_b^cf=\\int_a^cf', topic: 'belirli-integral' },
+    { id: 'simetri', ad: 'Simetri', tex: 'f\\text{ tek}:\\int_{-a}^af=0,\\qquad f\\text{ çift}:\\int_{-a}^af=2\\int_0^af', topic: 'belirli-integral' },
+    { id: 'ortalama', ad: 'Fonksiyonun ortalama değeri', tex: 'f_{\\text{ort}}=\\frac1{b-a}\\int_a^bf(x)\\,dx', topic: 'belirli-integral' },
+    { id: 'ftc1', ad: 'Temel Teorem, 1. kısım', tex: "\\frac d{dx}\\int_{h(x)}^{g(x)}f(t)\\,dt=f(g(x))\\,g'(x)-f(h(x))\\,h'(x)", topic: 'temel-teorem' },
+    { id: 'ftc2', ad: 'Temel Teorem, 2. kısım', tex: '\\int_a^bf(x)\\,dx=F(b)-F(a)', not: '$F\'=f$ ve $f$, $[a,b]$’nin tamamında sürekli olmalı.', topic: 'temel-teorem' },
+    { id: 'alan', ad: 'Eğriler arasındaki alan', tex: 'A=\\int_a^b\\big[\\text{üst}(x)-\\text{alt}(x)\\big]dx', not: 'Sınırlar kesişim noktalarıdır. Üstteki eğri değişirse integrali böl.', topic: 'belirli-degisken-degistirme-ve-alan' },
+  ] },
+  { id: 'teknikler', title: 'İntegral teknikleri', items: [
+    { id: 'u-sub', ad: 'Değişken değiştirme', tex: "\\int f(g(x))\\,g'(x)\\,dx=\\int f(u)\\,du,\\qquad u=g(x)", not: 'Belirli integralde sınırlar da $u$’ya çevrilir.', topic: 'degisken-degistirme' },
+    { id: 'parts', ad: 'Kısmi integrasyon', tex: '\\int u\\,dv=uv-\\int v\\,du', not: '$u$ için öncelik: $\\ln$, ters trigonometrik, polinom; $dv$ için üstel ve trigonometrik.', topic: 'kismi-integrasyon' },
+    { id: 'pisagor', ad: 'Pisagor özdeşlikleri', tex: '\\sin^2x+\\cos^2x=1,\\qquad1+\\tan^2x=\\sec^2x', topic: 'trigonometrik-integraller' },
+    { id: 'yarim-aci', ad: 'Yarım açı', tex: '\\sin^2x=\\frac{1-\\cos2x}2,\\qquad\\cos^2x=\\frac{1+\\cos2x}2', topic: 'trigonometrik-integraller' },
+    { id: 'sincos-mn', ad: 'sinᵐx·cosⁿx stratejisi', tex: '\\text{tek kuvvet}\\Rightarrow\\text{birini ayır},\\qquad\\text{ikisi de çift}\\Rightarrow\\text{yarım açı}', topic: 'trigonometrik-integraller' },
+    { id: 'td-eksi', ad: '√(a² − x²)', tex: 'x=a\\sin\\theta\\ \\Rightarrow\\ \\sqrt{a^2-x^2}=a\\cos\\theta', topic: 'trigonometrik-donusum' },
+    { id: 'td-arti', ad: '√(a² + x²)', tex: 'x=a\\tan\\theta\\ \\Rightarrow\\ \\sqrt{a^2+x^2}=a\\sec\\theta', topic: 'trigonometrik-donusum' },
+    { id: 'td-ters', ad: '√(x² − a²)', tex: 'x=a\\sec\\theta\\ \\Rightarrow\\ \\sqrt{x^2-a^2}=a\\tan\\theta', not: '$0\\le\\theta<\\frac\\pi2$ (yani $x\\ge a$) için.', topic: 'trigonometrik-donusum' },
+    { id: 'pf-farkli', ad: 'Kısmi kesir: farklı çarpanlar', tex: '\\frac{P(x)}{(x-a)(x-b)}=\\frac A{x-a}+\\frac B{x-b}', not: 'Önce derece: pay paydadan küçük değilse böl.', topic: 'basit-kesirler' },
+    { id: 'pf-tekrar', ad: 'Kısmi kesir: tekrarlı ve ikinci derece', tex: '\\frac A{x-a}+\\frac B{(x-a)^2},\\qquad\\frac{Bx+C}{x^2+px+q}', topic: 'basit-kesirler' },
+    { id: 'improper-1', ad: 'Sonsuz sınır', tex: '\\int_a^\\infty f\\,dx=\\lim_{b\\to\\infty}\\int_a^bf\\,dx', topic: 'has-olmayan-integraller' },
+    { id: 'improper-2', ad: 'Süreksiz integrand', tex: '\\int_a^bf\\,dx=\\lim_{c\\to a^+}\\int_c^bf\\,dx', not: '$f$, $a$’da patlıyorsa. Süreksizlik ortadaysa integrali orada böl; iki parça da yakınsamalı.', topic: 'has-olmayan-integraller' },
+    { id: 'p-integrali', ad: 'p-integrali', tex: '\\int_1^\\infty\\frac{dx}{x^p}=\\frac1{p-1}\\ (p>1),\\qquad p\\le1\\ \\text{ıraksak}', topic: 'has-olmayan-integraller' },
+  ] },
+];
+export const ALL_FORMULAS = FORMULAS.flatMap((g) => g.items);

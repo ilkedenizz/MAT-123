@@ -1,0 +1,13 @@
+---
+import Base from '../../layouts/Base.astro';
+import { LastScore } from '../../components/Dashboard';
+import { units, unitQuestions } from '../../lib/content';
+import { url } from '../../lib/url';
+---
+<Base title="Ünite testleri" desc="Her ünite için kısa test: bitince çözümler, hata nedenleri ve tekrar edilecek konular.">
+  <h1>Ünite testleri</h1>
+  <p class="on">Bir üniteyi bitirince çöz. Test sırasında ipucu yok; bitince her sorunun çözümü ve tekrar bakman gereken konular çıkar.</p>
+  <ul class="test-listesi">
+    {units.map((u) => <li><a href={url(`/testler/${u.no}/`)}><strong>{u.no}. {u.title}</strong></a><p>{unitQuestions.filter((q) => q.unit === u.no).length} soru · {u.topics.length} konu</p><LastScore id={`unite-${u.no}`} client:idle /></li>)}
+  </ul>
+</Base>

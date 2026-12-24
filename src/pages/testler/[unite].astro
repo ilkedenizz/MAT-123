@@ -1,0 +1,15 @@
+---
+import Base from '../../layouts/Base.astro';
+import TestRunner from '../../components/TestRunner';
+import { units, unitQuestions } from '../../lib/content';
+import { forClient, topicTitles } from '../../lib/site';
+import { url } from '../../lib/url';
+export const getStaticPaths = () => units.map((u) => ({ params: { unite: String(u.no) }, props: { u } }));
+const { u } = Astro.props;
+const qs = unitQuestions.filter((q) => q.unit === u.no).map(forClient);
+---
+<Base title={`${u.no}. ünite testi: ${u.title}`} desc={`${u.title} ünitesi için ${qs.length} soruluk test.`}>
+  <p class="yol"><a href={url('/testler/')}>Ünite testleri</a></p>
+  <h1>{u.no}. ünite testi: {u.title}</h1>
+  <TestRunner id={`unite-${u.no}`} title={`${u.no}. ünite: ${u.title}`} qs={qs} topicTitles={Object.fromEntries(u.topics.map((t) => [t.id, topicTitles[t.id]]))} client:load />
+</Base>

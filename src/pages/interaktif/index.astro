@@ -1,0 +1,30 @@
+---
+import Base from '../../layouts/Base.astro';
+import Widget from '../../widgets/Widget';
+import { WIDGETS } from '../../widgets/list';
+import { units, topicById } from '../../lib/content';
+import { url } from '../../lib/url';
+const by = units.map((u) => ({ u, ws: WIDGETS.filter((w) => topicById.get(w.topic)?.unit === u.no) })).filter((x) => x.ws.length);
+---
+<Base title="İnteraktif araçlar" desc="Limit, türev ve integrali grafik üzerinde oynayarak öğreten interaktif araçlar.">
+  <h1>İnteraktif araçlar</h1>
+  <p class="on">Kaydırıcıları oynat, noktaları sürükle, kendi fonksiyonunu yaz. Bir araca tıklayınca burada açılır.</p>
+  {by.map(({ u, ws }) => (
+    <section><h2>{u.no}. {u.title}</h2>
+      <div class="arac-listesi">
+        {ws.map((w) => (
+          <details class="arac-kart" id={w.id}>
+            <summary><strong>{w.title}</strong><span>{w.what}</span></summary>
+            <Widget id={w.id} props={w.demo ?? {}} client:visible />
+            <p><a href={url(`/konu/${w.topic}/`)}>Konu anlatımı: {topicById.get(w.topic)!.no} {topicById.get(w.topic)!.title}</a></p>
+          </details>
+        ))}
+      </div>
+    </section>
+  ))}
+  <script>
+    // #arac-kimligi ile gelindiğinde ilgili kart açık olsun
+    const open = () => { const d = document.getElementById(decodeURIComponent(location.hash.slice(1))); if (d instanceof HTMLDetailsElement) { d.open = true; d.scrollIntoView(); } };
+    open(); window.addEventListener('hashchange', open);
+  </script>
+</Base>

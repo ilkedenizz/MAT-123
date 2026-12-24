@@ -1,0 +1,45 @@
+---
+import Widget from '../widgets/Widget';
+import { WIDGETS } from '../widgets/list';
+import { sourceText } from '../data/sources';
+import type { Block } from '../lib/types';
+interface Props { blocks: Block[] }
+const known = new Set(WIDGETS.map((w) => w.id));
+for (const b of Astro.props.blocks) if (b.kind === 'arac' && !known.has(b.id)) throw new Error(`Bilinmeyen araç: ${b.id}`);
+---
+{Astro.props.blocks.map((b) => {
+  if (b.kind === 'html') return <Fragment set:html={b.html} />;
+  if (b.kind === 'arac') return <Widget id={b.id} props={b.props} client:visible={{ rootMargin: '300px' }} />;
+  if (b.kind === 'box') return b.box === 'alternatif'
+    ? <details class="kutu alternatif"><summary set:html={b.title} /><Fragment set:html={b.html} /></details>
+    : <aside class={`kutu ${b.box}`}><p class="kutu-baslik" set:html={b.title} /><Fragment set:html={b.html} /></aside>;
+  return (
+    <section class="ornek">
+      <p class="ornek-baslik"><span>Örnek:</span> <span set:html={b.title} />{b.src && <span class="kaynak-etiketi">{sourceText(b.src)}</span>}</p>
+      <div class="problem" set:html={b.problem} />
+      <ol class="adimlar">{b.steps.map((s) => <li><p class="adim-baslik" set:html={s.title} /><div set:html={s.html} /></li>)}</ol>
+      <div class="adim-dugmeler" hidden><button type="button" class="dugme ana" data-sonraki>İlk adımı göster</button><button type="button" class="dugme sade" data-hepsi>Hepsini göster</button><button type="button" class="dugme sade" data-bastan hidden>Adımları gizle</button></div>
+    </section>
+  );
+})}
+<script>
+  // JavaScript kapalıysa bütün adımlar açık kalır.
+  document.querySelectorAll<HTMLElement>('.ornek').forEach((ex) => {
+    const steps = [...ex.querySelectorAll<HTMLElement>('.adimlar > li')];
+    const box = ex.querySelector<HTMLElement>('.adim-dugmeler')!;
+    const next = box.querySelector<HTMLButtonElement>('[data-sonraki]')!, all = box.querySelector<HTMLButtonElement>('[data-hepsi]')!, reset = box.querySelector<HTMLButtonElement>('[data-bastan]')!;
+    let n = 0;
+    const draw = (k: number, focus = false) => {
+      n = k;
+      steps.forEach((s, i) => { s.hidden = i >= n; });
+      next.hidden = all.hidden = n >= steps.length; reset.hidden = n < steps.length;
+      next.textContent = n === 0 ? 'İlk adımı göster' : `Sonraki adım (${n + 1} / ${steps.length})`;
+      if (focus && n > 0) { const s = steps[n - 1]; s.tabIndex = -1; s.focus({ preventScroll: true }); }
+    };
+    if (!steps.length) return;
+    box.hidden = false; draw(0);
+    next.addEventListener('click', () => { draw(n + 1); if (next.hidden) reset.focus(); });
+    all.addEventListener('click', () => { draw(steps.length); reset.focus(); });
+    reset.addEventListener('click', () => { draw(0); next.focus(); });
+  });
+</script>

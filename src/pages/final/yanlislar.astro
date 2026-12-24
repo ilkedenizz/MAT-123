@@ -1,0 +1,9 @@
+---
+import Final from '../../layouts/Final.astro';
+import FinalWrongs from '../../components/FinalWrongs';
+import { finalExtra, topicTitles } from '../../lib/site';
+---
+<Final title="Final yanlışlarım" desc="Final kapsamında yanlış yaptığın sorular, nedenleri ve tekrar günleri." h1="Yanlışlarım">
+  <p class="on">Yanlış yaptığın soru ertesi gün, doğru yaparsan üç gün sonra bir kez daha gelir. İki kez doğru yapınca listeden çıkar.</p>
+  <FinalWrongs extra={finalExtra} topicTitles={topicTitles} client:load />
+</Final>
